@@ -216,6 +216,9 @@ public async Task<TopUpResponse?> ConfirmTopUpAsync(long id, CancellationToken c
 
 Menerapkan concurrency handling untuk mencegah inkonsistensi data ketika beberapa proses mengakses atau mengubah data secara bersamaan.
 
+### pada wallet sudah ditangani Concurrency control dengan row version untuk memastikan tidak ada dua pengguna yang saling menimpa perubahan data pada baris (row) yang sama secara bersamaan 
+Ketika EF Core mendeteksi RowVersion berbeda dengan versi yang sebelumnya dibaca, EF akan melempar DbUpdateConcurrencyException
+
 
 ### Pada Create TopUp
 ```
