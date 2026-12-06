@@ -88,9 +88,7 @@ public sealed class WalletHistoryService(
 
         if (page is < 1 or > 1000 || pageSize is < 1 or > 50)
         {
-            throw new ArgumentOutOfRangeException(
-                nameof(page),
-                "Pagination tidak valid");
+            throw new ArgumentOutOfRangeException(nameof(page),"Pagination tidak valid");
         }
     }
 

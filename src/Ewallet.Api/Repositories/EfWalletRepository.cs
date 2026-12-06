@@ -1,5 +1,6 @@
 using Ewallet.Api.Data;
 using Ewallet.Api.Models;
+using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 
 namespace Ewallet.Api.Repositories;
@@ -12,17 +13,16 @@ public sealed class EfWalletRepository : IWalletRepository
     {
         _db = db;
     }
+
     public async Task<bool> AddBalanceAsync(long id, decimal amount, CancellationToken cancellationToken)
     {
-        var wallet = await _db.Wallets.AsNoTracking().FirstOrDefaultAsync(w => w.Id == id, cancellationToken);
-
+        var wallet = await _db.Wallets.FirstOrDefaultAsync(w => w.Id == id, cancellationToken);
         if(wallet is null)
         {
             return false;
         }
 
         wallet.AddBalance(amount);
-
         return true;
     }
 
@@ -38,12 +38,26 @@ public sealed class EfWalletRepository : IWalletRepository
             await transaction.CommitAsync(cancellationToken);
             return true;
         }
+        catch (DbUpdateConcurrencyException) 
+        {
+            await transaction.RollbackAsync(cancellationToken);
+            _db.Entry(transactions).State = EntityState.Detached;
+            _db.Entry(topUpRequests).State = EntityState.Detached;
+            throw;
+        }
+        catch (DbUpdateException e) when (e.InnerException is SqlException { Number: 2601 or 2627 })
+        {
+            await transaction.RollbackAsync(cancellationToken);
+            _db.Entry(transactions).State = EntityState.Detached;
+            _db.Entry(topUpRequests).State = EntityState.Detached;
+            throw;
+        }
         catch (System.Exception)
         {
             await transaction.RollbackAsync(cancellationToken);
             _db.Entry(transactions).State = EntityState.Detached;
             _db.Entry(topUpRequests).State = EntityState.Detached;
-            return false;
+            throw;
         }
     }
     
@@ -59,7 +73,7 @@ public sealed class EfWalletRepository : IWalletRepository
 
     public async Task<bool> ReduceBalanceAsync(long id, decimal amount, CancellationToken cancellationToken)
     {
-        var wallet = await _db.Wallets.AsNoTracking().FirstOrDefaultAsync(w => w.Id == id, cancellationToken);
+        var wallet = await _db.Wallets.FirstOrDefaultAsync(w => w.Id == id, cancellationToken);
 
         if(wallet is null)
         {

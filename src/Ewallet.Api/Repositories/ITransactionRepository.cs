@@ -9,4 +9,5 @@ public interface ITransactionRepository
     // Task<IReadOnlyList<Transactions>> GetByUsersIdAsync(int usersId, CancellationToken cancellationToken);
 
     Task<string?> GetReferenceNo(CancellationToken cancellationToken);
+    Task<Transactions?> GetById(long id, CancellationToken cancellationToken);
 }

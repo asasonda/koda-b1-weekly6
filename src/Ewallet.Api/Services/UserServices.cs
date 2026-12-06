@@ -44,7 +44,7 @@ public sealed class UserServices : IUserServices
 
         if (!created)
         {
-            return null;
+            throw new ArgumentException("Gagal created data");
         }
 
         return new UserResponse(

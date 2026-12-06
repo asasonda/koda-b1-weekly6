@@ -12,9 +12,9 @@ public sealed record TransferRequest(
 
     [Range(
         typeof(decimal),
-        "1",
+        "1000",
         "9999999999999999.99",
-        ErrorMessage = "Nominal transfer minimal Rp 1 dan tidak boleh melebihi batas maksimal."
+        ErrorMessage = "Nominal transfer minimal Rp 1000 dan tidak boleh melebihi batas maksimal."
     )]
     [Required(ErrorMessage = "Nominal transfer wajib diisi.")]
     decimal Amount,

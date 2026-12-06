@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "D:\\koda\\C#\\koda-b1-weekly6\\src\\Ewallet.Api\\Ewallet.Api.csproj": {}
+    "D:\\koda\\NetCore\\koda-b1-weekly6\\src\\Ewallet.Api\\Ewallet.Api.csproj": {}
   },
   "projects": {
-    "D:\\koda\\C#\\koda-b1-weekly6\\src\\Ewallet.Api\\Ewallet.Api.csproj": {
+    "D:\\koda\\NetCore\\koda-b1-weekly6\\src\\Ewallet.Api\\Ewallet.Api.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "D:\\koda\\C#\\koda-b1-weekly6\\src\\Ewallet.Api\\Ewallet.Api.csproj",
+        "projectUniqueName": "D:\\koda\\NetCore\\koda-b1-weekly6\\src\\Ewallet.Api\\Ewallet.Api.csproj",
         "projectName": "Ewallet.Api",
-        "projectPath": "D:\\koda\\C#\\koda-b1-weekly6\\src\\Ewallet.Api\\Ewallet.Api.csproj",
+        "projectPath": "D:\\koda\\NetCore\\koda-b1-weekly6\\src\\Ewallet.Api\\Ewallet.Api.csproj",
         "packagesPath": "C:\\Users\\user\\.nuget\\packages\\",
-        "outputPath": "D:\\koda\\C#\\koda-b1-weekly6\\src\\Ewallet.Api\\obj\\",
+        "outputPath": "D:\\koda\\NetCore\\koda-b1-weekly6\\src\\Ewallet.Api\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\user\\AppData\\Roaming\\NuGet\\NuGet.Config"

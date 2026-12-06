@@ -29,6 +29,11 @@ public sealed class TransferService : ITransferService
             throw new ArgumentException("Nominal transfer harus lebih dari 0");
         }
 
+        if (request.Amount > 9999999999999999.99m)
+        {
+            throw new ArgumentException("Nominal transfer melebihi batas maksimal.");
+        }
+
         var sender = await _repoWallet.GetByIdWallet(request.SenderWalletId, cancellationToken);
         var receiver = await _repoWallet.GetByIdWallet(request.ReceiverWalletId, cancellationToken);
 
@@ -64,8 +69,18 @@ public sealed class TransferService : ITransferService
         var senderBalanceBefore = sender.Balance;
         var receiverBalanceBefore = receiver.Balance;
 
-        sender.ReduceBalance(request.Amount);
-        receiver.AddBalance(request.Amount);
+        // sender.ReduceBalance(request.Amount);
+        // receiver.AddBalance(request.Amount);
+        var senderReduce = await _repoWallet.ReduceBalanceAsync(sender.Id, request.Amount, cancellationToken);
+        if (!senderReduce)
+        {
+            throw new ArgumentException("Gagal kurangi saldo");
+        }
+        var receivedAdd = await _repoWallet.AddBalanceAsync(receiver.Id, request.Amount, cancellationToken);
+        if (!receivedAdd)
+        {
+            throw new ArgumentException("gagal menambah");
+        }
 
         var senderBalanceAfter = sender.Balance;
         var receiverBalanceAfter = receiver.Balance;
@@ -90,7 +105,17 @@ public sealed class TransferService : ITransferService
 
         transaction.ConfirmationSuccess();
 
-        var createTransfer = await _repository.TransferAsync(transaction, senderMutation, receiverMutation, cancellationToken);
+        var auditLog = new AuditLogs(
+            sender.UsersId,
+            transaction,
+            "Tranfer Dana",
+            "Transaction",
+            transaction.Id.ToString(),
+            transaction.Status,
+            "Transfer successfuly"
+        );
+
+        var createTransfer = await _repository.TransferAsync(transaction, senderMutation, receiverMutation, auditLog, cancellationToken);
         if (!createTransfer)
         {
             return null;

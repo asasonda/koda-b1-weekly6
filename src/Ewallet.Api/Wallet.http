@@ -1,24 +1,24 @@
 @base = http://localhost:5256
 
 ### Get Wallet
-GET {{base}}/api/wallets/1
+GET {{base}}/api/wallets/3
 Accept: application/json
 
 ### topup
-POST {{base}}/api/wallets/1/topups
+POST {{base}}/api/wallets/6/topups
 Accept: application/json
 Content-Type: application/json
 
 {
-    "paymentMethodId" : 2,
-    "amount" : 53000
+    "paymentMethodId" : 1,
+    "amount" : 17000
 }
 
 ### Get Topup
-GET {{base}}/api/wallets/1/topups/detail
+GET {{base}}/api/wallets/3/topups/detail
 Accept: application/json
 
 
 ### confirm pembayaran
-PATCH {{base}}/api/wallets/1/topups/confirm
+PATCH {{base}}/api/wallets/9/topups/confirm
 Accept: application/json

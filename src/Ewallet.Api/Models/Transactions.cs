@@ -94,4 +94,16 @@ public sealed class Transactions
 
         Status = "SUCCESS";
     }
+
+    public void Expired()
+    {
+        if (Status != "PENDING")
+        {
+            throw new InvalidOperationException(
+                "Hanya Top Up Pending yang dapat diubah menjadi Expired"
+            );
+        }
+
+        Status = "FAILED";
+    }
 }

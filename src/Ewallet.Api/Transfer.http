@@ -6,7 +6,7 @@ Content-Type: application/json
 
 {
     "senderWalletId": 1,
-    "receiverWalletId": 2,
-    "amount": 5000,
+    "receiverWalletId": 5,
+    "amount": 3000,
     "description": "Transfer ke teman"
 }

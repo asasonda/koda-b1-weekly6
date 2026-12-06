@@ -35,16 +35,13 @@ public sealed class WalletServices : IWalletServices
 
     public async Task<TransactionsTopUp?> TopUpAsync(long walletId, TopUpRequest request, CancellationToken cancellationToken)
     {
-        // var wallet = await _repository.GetByIdWallet(walletId, cancellationToken);
-
-        // if (wallet is null)
-        // {
-        //     return null;
-        // }
-
         if(request.Amount <= 0)
         {
             throw new ArgumentException("Nominal harus lebih dari 0");
+        }
+        if(request.Amount >= 9999999999999)
+        {
+            throw new ArgumentException("Melebihi batas Nominal, max 999999999999.99");
         }
 
         var cekReference = await _transactionRepository.GetReferenceNo(cancellationToken);

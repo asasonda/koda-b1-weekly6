@@ -84,7 +84,7 @@ public sealed class TopUpRequests
         Status = "PENDING";
         ProviderReference = providerReference;
         CreatedAtUtc = DateTime.UtcNow;
-        ExpiresAtUtc = CreatedAtUtc.AddHours(1);
+        ExpiresAtUtc = CreatedAtUtc.AddHours(2);
     }
 
 
@@ -100,11 +100,26 @@ public sealed class TopUpRequests
 
     public void Failed()
     {
+        if (Status != "PENDING")
+        {
+            throw new InvalidOperationException("Hanya Top Up Pending yang dapat diubah menjadi Failed");
+        }
+
         Status = "FAILED";
     }
     
+    public bool IsExpired()
+    {
+        return ExpiresAtUtc.HasValue && DateTime.UtcNow >= ExpiresAtUtc.Value;
+    }
+
     public void Expired()
     {
+        if (Status != "PENDING")
+        {
+            throw new InvalidOperationException("Hanya Top Up Pending yang dapat diubah menjadi Expired");
+        }
+
         Status = "EXPIRED";
     }
 

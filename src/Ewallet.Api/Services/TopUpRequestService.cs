@@ -8,35 +8,42 @@ public sealed class TopUpRequestService : ITopUpRequestServices
 {
     private readonly ITopUpRequest _repository;
 
-    public TopUpRequestService(ITopUpRequest repository)
+    public TopUpRequestService(ITopUpRequest repository, ITransactionRepository repoTransaction, IWalletRepository repoWallet)
     {
         _repository = repository;
     }
 
     public async Task<TopUpResponse?> ConfirmTopUpAsync(long id, CancellationToken cancellationToken)
     {
-        var confirm = await _repository.ConfirmAsync(id, cancellationToken);
-
-        if (!confirm)
+        if(id <= 0)
         {
-            throw new ArgumentException("Gagal dikonfirmasi");
+            throw new InvalidOperationException("ID tidak valid");
+        }
+        var confrim = await _repository.ConfirmAsync(id, cancellationToken);
+        if (!confrim)
+        {
+            throw new ArgumentException("Gagal Konfirmasi");
         }
 
-        var topUp = await _repository.GetByIdTopUp(id, cancellationToken);
+        var findTopUpConfirm = await _repository.GetByIdTopUp(id, cancellationToken);
+        if(findTopUpConfirm is null)
+        {
+            throw new ArgumentNullException("Data topUp konfirmasi tidak ditemukan");
+        }
 
         return new TopUpResponse(
-            topUp.Id,
-            topUp.TransactionId,
-            topUp.WalletId,
+            findTopUpConfirm.Id,
+            findTopUpConfirm.TransactionId,
+            findTopUpConfirm.WalletId,
             new PaymentMethodResponse(
-                topUp.PaymentMethods.Id,
-                topUp.PaymentMethods.Code,
-                topUp.PaymentMethods.Name
+                findTopUpConfirm.PaymentMethods.Id,
+                findTopUpConfirm.PaymentMethods.Code,
+                findTopUpConfirm.PaymentMethods.Name
             ),
-            topUp.Amount,
-            topUp.Status,
-            topUp.CreatedAtUtc,
-            topUp.ExpiresAtUtc
+            findTopUpConfirm.Amount,
+            findTopUpConfirm.Status,
+            findTopUpConfirm.CreatedAtUtc,
+            findTopUpConfirm.ExpiresAtUtc
         );
     }
 

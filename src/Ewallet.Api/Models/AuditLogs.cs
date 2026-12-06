@@ -59,4 +59,30 @@ public sealed class AuditLogs
         CreatedAtUtc = DateTime.UtcNow;
     }
 
+    public AuditLogs(long? actorUserId, Transactions transaction, string action,string entityType,string? entityId, string outcome,string? description)
+    {
+        if (actorUserId < 0)
+            throw new ArgumentException("Id User Actor tidak boleh negative", nameof(actorUserId));
+
+        ArgumentNullException.ThrowIfNull(transaction);
+
+        if (string.IsNullOrWhiteSpace(action))
+            throw new ArgumentException("Action tidak valid", nameof(action));
+
+        if (string.IsNullOrWhiteSpace(entityType))
+            throw new ArgumentException("Jenis entity tidak valid", nameof(entityType));
+
+        if (string.IsNullOrWhiteSpace(outcome))
+            throw new ArgumentException("Outcome tidak valid", nameof(outcome));
+
+        ActorUserId = actorUserId;
+        Transactions = transaction;
+        Action = action;
+        EntityType = entityType;
+        EntityId = entityId;
+        Outcome = outcome;
+        Description = description;
+        CorrelationId = null;
+        CreatedAtUtc = DateTime.UtcNow;
+    }
 }

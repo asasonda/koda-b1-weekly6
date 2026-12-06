@@ -109,7 +109,14 @@ public sealed class WalletController : ControllerBase
         {
             return Problem(
                 statusCode: StatusCodes.Status400BadRequest,
-                title: "Top up belum di confirm",
+                title: "terjadi kesalahan",
+                detail: ex.Message
+            );
+        }
+        catch(InvalidOperationException ex)
+        {
+            return Problem(
+                statusCode: StatusCodes.Status400BadRequest,
                 detail: ex.Message
             );
         }

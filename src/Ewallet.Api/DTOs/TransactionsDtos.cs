@@ -6,7 +6,7 @@ public sealed record TopUpRequest(
     [Range(1, int.MaxValue)]
     int PaymentMethodId,
 
-    [Range(typeof(decimal), "1", "999999999999")]
+    [Range(typeof(decimal), "1000", "999999999999.99", ErrorMessage = "Nominal TopUp minimal Rp 1000 dan tidak boleh melebihi batas maksimal.")]
     decimal Amount
 );
 
